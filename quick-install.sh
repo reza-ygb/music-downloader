@@ -44,7 +44,8 @@ case $DISTRO in
         sudo apt install -y python3 python3-tk yt-dlp git wget curl
         ;;
     arch|manjaro|echo)
-        sudo pacman -S --needed --noconfirm python python-tkinter yt-dlp git wget curl
+        sudo pacman -S --needed --noconfirm python python-tkinter tk yt-dlp git wget curl || 
+        sudo pacman -S --needed --noconfirm python tk yt-dlp git wget curl
         ;;
     fedora)
         sudo dnf install -y python3 python3-tkinter yt-dlp git wget curl
@@ -56,7 +57,7 @@ case $DISTRO in
         # Try different package managers
         if command -v pacman &> /dev/null; then
             print_info "Using pacman..."
-            sudo pacman -S --needed --noconfirm python python-tkinter yt-dlp git wget curl
+            sudo pacman -S --needed --noconfirm python tk yt-dlp git wget curl
         elif command -v apt &> /dev/null; then
             print_info "Using apt..."
             sudo apt update -qq
