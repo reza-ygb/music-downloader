@@ -23,6 +23,12 @@ print_warning() { echo -e "${YELLOW}[WARNING]${NC} $1"; }
 if [ -f /etc/os-release ]; then
     . /etc/os-release
     DISTRO=$ID
+elif command -v pacman &> /dev/null; then
+    DISTRO="arch"
+elif command -v apt &> /dev/null; then
+    DISTRO="ubuntu"
+elif command -v dnf &> /dev/null; then
+    DISTRO="fedora"
 else
     print_error "Cannot detect Linux distribution"
     exit 1
@@ -37,15 +43,35 @@ case $DISTRO in
         sudo apt update -qq
         sudo apt install -y python3 python3-tk yt-dlp git wget curl
         ;;
-    arch|manjaro)
+    arch|manjaro|echo)
         sudo pacman -S --needed --noconfirm python python-tkinter yt-dlp git wget curl
         ;;
     fedora)
         sudo dnf install -y python3 python3-tkinter yt-dlp git wget curl
         ;;
     *)
-        print_warning "Unsupported distribution, trying pip..."
-        pip3 install --user yt-dlp
+        print_warning "Unsupported distribution ($DISTRO)"
+        print_info "Trying to install yt-dlp via system package manager..."
+        
+        # Try different package managers
+        if command -v pacman &> /dev/null; then
+            print_info "Using pacman..."
+            sudo pacman -S --needed --noconfirm python python-tkinter yt-dlp git wget curl
+        elif command -v apt &> /dev/null; then
+            print_info "Using apt..."
+            sudo apt update -qq
+            sudo apt install -y python3 python3-tk yt-dlp git wget curl
+        elif command -v dnf &> /dev/null; then
+            print_info "Using dnf..."
+            sudo dnf install -y python3 python3-tkinter yt-dlp git wget curl
+        else
+            print_error "No supported package manager found"
+            print_info "Please install manually:"
+            print_info "- Python 3 with tkinter"
+            print_info "- yt-dlp"
+            print_info "- git, wget, curl"
+            exit 1
+        fi
         ;;
 esac
 
