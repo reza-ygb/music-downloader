@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=SoundCloud Downloader
+Comment=Download music from SoundCloud using yt-dlp
+Exec=python3 /home/reza/Documents/music/soundcloud_downloader.py
+Icon=/home/reza/Documents/music/icon.png
+Terminal=false
+Categories=AudioVideo;Audio;
+Keywords=soundcloud;download;music;audio;yt-dlp;
+StartupNotify=true
