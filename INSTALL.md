@@ -8,16 +8,16 @@
 
 ### Method 1: Auto Install Script
 ```bash
-git clone https://github.com/yourusername/soundcloud-downloader.git
-cd soundcloud-downloader
+git clone https://github.com/reza-ygb/music-downloader.git
+cd music-downloader
 chmod +x install.sh
 ./install.sh
 ```
 
 ### Method 2: Simple Run
 ```bash
-git clone https://github.com/yourusername/soundcloud-downloader.git
-cd soundcloud-downloader
+git clone https://github.com/reza-ygb/music-downloader.git
+cd music-downloader
 chmod +x run.sh
 ./run.sh
 ```
@@ -49,8 +49,8 @@ pip3 install --user yt-dlp
 
 ### Step 3: Download and Run
 ```bash
-git clone https://github.com/yourusername/soundcloud-downloader.git
-cd soundcloud-downloader
+git clone https://github.com/reza-ygb/music-downloader.git
+cd music-downloader
 python3 soundcloud_downloader.py
 ```
 
@@ -58,8 +58,8 @@ python3 soundcloud_downloader.py
 
 ### Install from source:
 ```bash
-git clone https://github.com/yourusername/soundcloud-downloader.git
-cd soundcloud-downloader
+git clone https://github.com/reza-ygb/music-downloader.git
+cd music-downloader
 pip3 install --user .
 ```
 
@@ -73,7 +73,7 @@ soundcloud-downloader
 ### Method 1: Direct Download
 ```bash
 # Download only the main script
-wget https://raw.githubusercontent.com/yourusername/soundcloud-downloader/main/soundcloud_downloader.py
+wget https://raw.githubusercontent.com/reza-ygb/music-downloader/main/soundcloud_downloader.py
 chmod +x soundcloud_downloader.py
 python3 soundcloud_downloader.py
 ```
@@ -83,8 +83,8 @@ python3 soundcloud_downloader.py
 python3 -m venv soundcloud-env
 source soundcloud-env/bin/activate
 pip install yt-dlp
-git clone https://github.com/yourusername/soundcloud-downloader.git
-cd soundcloud-downloader
+git clone https://github.com/reza-ygb/music-downloader.git
+cd music-downloader
 python3 soundcloud_downloader.py
 ```
 
@@ -227,7 +227,7 @@ If you encounter issues:
 
 1. Check this installation guide
 2. Read the [troubleshooting section](#-troubleshooting)
-3. Check [existing issues](https://github.com/yourusername/soundcloud-downloader/issues)
+3. Check [existing issues](https://github.com/reza-ygb/music-downloader/issues)
 4. Create a new issue if needed
 
 ## 🎉 Ready to Use!

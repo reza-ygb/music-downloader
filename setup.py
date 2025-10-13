@@ -17,7 +17,7 @@ setup(
     description="A simple GUI application to download music from SoundCloud using yt-dlp",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/yourusername/soundcloud-downloader",
+    url="https://github.com/reza-ygb/music-downloader",
     py_modules=["soundcloud_downloader"],
     classifiers=[
         "Development Status :: 5 - Production/Stable",

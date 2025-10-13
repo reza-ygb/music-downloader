@@ -94,14 +94,14 @@ python3 soundcloud_downloader.py
 ```
 
 ## استفاده / Usage
-
+git clone https://github.com/reza-ygb/music-downloader.git
 1. برنامه را باز کنید
 2. لینک SoundCloud را در فیلد URL وارد کنید
 3. پوشه دانلود را انتخاب کنید (اختیاری)
 4. فرمت صوتی مورد نظر را انتخاب کنید
 5. روی "Download Music" کلیک کنید
 
-### مثال URL:
+git clone https://github.com/reza-ygb/music-downloader.git
 - `https://soundcloud.com/artist/track-name`
 - `https://soundcloud.com/user/sets/playlist-name`
 
@@ -111,7 +111,7 @@ python3 soundcloud_downloader.py
 - **M4A**: کیفیت بالا، اندازه کم
 - **FLAC**: کیفیت بی‌نقص، اندازه زیاد
 
-## مسیرهای اجرا / Running Options
+git clone https://github.com/reza-ygb/music-downloader.git
 
 بعد از نصب، می‌توانید برنامه را به روش‌های زیر اجرا کنید:
 
@@ -137,13 +137,11 @@ pip3 install --user yt-dlp
 
 ### مجوزهای فایل
 اگر فایل اجرا نمی‌شود:
+python3 soundcloud_downloader.py
 ```bash
 chmod +x soundcloud_downloader.py
 chmod +x install.sh
 ```
-
-### وابستگی‌های GUI
-اگر tkinter کار نمی‌کند:
 ```bash
 # Ubuntu/Debian
 sudo apt install python3-tk
