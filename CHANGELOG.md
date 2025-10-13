@@ -11,6 +11,11 @@
 - Added `assets/icon.svg`.
 - Added `.github/copilot-instructions.md` for AI coding agents.
 
+## Version 1.1.0 (2025-10-13)
+
+### ✨ Feature
+- Playlist duplicate-skip: new UI option “Skip already downloaded (playlist smart-skip)” uses yt-dlp `--download-archive` and `--no-overwrites` to avoid re-downloading tracks you already have. Archive path: `.sc_download_archive.txt` in the chosen download folder.
+
 ## Version 1.0.0 (2025-08-08)
 
 ### 🎉 Initial Release

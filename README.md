@@ -46,12 +46,7 @@ cd music-downloader
 
 ## ویژگی‌ها / Features
 
-- 🎵 دانلود موزیک از SoundCloud در فرمت‌های مختلف (MP3, M4A, FLAC)
-- 🖥️ رابط گرافیکی ساده و کاربرپسند
-- 📁 انتخاب پوشه دانلود
-- 📊 نمایش پیشرفت دانلود
-- 🔧 سازگار با Ubuntu, Arch Linux, Fedora
-- 🚀 نصب آسان بدون نیاز به AppImage
+ - ✅ جلوگیری از دانلود تکراری‌ها در پلی‌لیست (Download archive + no-overwrite)
 
 ## 🔧 Requirements
 
@@ -182,11 +177,8 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 ## 📝 Changelog
 
 ### v1.0.0
-- Initial release
-- GUI interface with tkinter
-- Support for MP3, M4A, FLAC formats
-- Cross-platform compatibility (Ubuntu, Arch, Fedora)
-- Auto-installation script
+### v1.1.0
+ - Added skip-duplicates feature
 
 ## ⭐ Show your support
 

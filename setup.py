@@ -12,7 +12,7 @@ long_description = (this_directory / "README.md").read_text(encoding='utf-8')
 
 setup(
     name="soundcloud-downloader",
-    version="1.0.1",
+    version="1.1.0",
     author="SoundCloud Downloader Team",
     description="A simple GUI application to download music from SoundCloud using yt-dlp",
     long_description=long_description,
