@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#ff8c00"/>
+      <stop offset="100%" stop-color="#ff5a00"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <rect x="12" y="12" width="232" height="232" rx="48" fill="url(#g)"/>
+  <g transform="translate(28,48)" filter="url(#shadow)">
+    <!-- Simple cloud shape -->
+    <path d="M56 120c-22 0-40-16-40-36 0-19 14-34 32-36 4-24 26-42 52-42 24 0 44 14 50 34 20 2 36 18 36 38 0 22-18 40-40 40H56z" fill="#ffffff"/>
+    <!-- Note symbol -->
+    <path d="M128 62v40c0 12-10 22-22 22s-22-10-22-22 10-22 22-22c4 0 8 1 11 3V54l32-8v18c0 6-5 10-11 12l-10 3V62h0z" fill="#ff5a00"/>
+  </g>
+</svg>

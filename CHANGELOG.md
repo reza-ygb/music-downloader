@@ -1,5 +1,16 @@
 # 🚀 Release Notes
 
+## Version 1.0.1 (2025-10-13)
+
+### 🛠 Fixes
+- Proper desktop icon install to XDG icon theme (`~/.local/share/icons/hicolor/...`) and reference via `Icon=soundcloud-downloader`.
+- Desktop entry now uses `Exec=soundcloud-downloader` for portability.
+- Install scripts refresh icon/desktop caches; PATH checks made `sh`-compatible.
+
+### 📦 Other
+- Added `assets/icon.svg`.
+- Added `.github/copilot-instructions.md` for AI coding agents.
+
 ## Version 1.0.0 (2025-08-08)
 
 ### 🎉 Initial Release

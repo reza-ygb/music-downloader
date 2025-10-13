@@ -96,6 +96,25 @@ setup_app_directory() {
     print_success "Application files copied to $APP_DIR"
 }
 
+# Install icon into XDG icon theme
+install_icon() {
+    print_status "Installing application icon..."
+    ICON_SRC="$(dirname "$0")/assets/icon.svg"
+    if [ -f "$ICON_SRC" ]; then
+        for ICON_DIR in "$HOME/.local/share/icons/hicolor/scalable/apps" "$HOME/.local/share/icons/hicolor/256x256/apps"; do
+            mkdir -p "$ICON_DIR"
+            cp "$ICON_SRC" "$ICON_DIR/soundcloud-downloader.svg" 2>/dev/null || true
+        done
+        # Update icon cache if available
+        if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+            gtk-update-icon-cache "$HOME/.local/share/icons/hicolor" >/dev/null 2>&1 || true
+        fi
+        print_success "Icon installed"
+    else
+        print_warning "Icon source not found at $ICON_SRC"
+    fi
+}
+
 # Create desktop entry
 create_desktop_entry() {
     print_status "Creating desktop entry..."
@@ -110,7 +129,7 @@ Type=Application
 Name=SoundCloud Downloader
 Comment=Download music from SoundCloud using yt-dlp
 Exec=python3 $APP_DIR/soundcloud_downloader.py
-Icon=audio-x-generic
+Icon=soundcloud-downloader
 Terminal=false
 Categories=AudioVideo;Audio;
 Keywords=soundcloud;download;music;audio;yt-dlp;
@@ -138,11 +157,14 @@ EOF
     print_success "Launcher script created at $BIN_DIR/soundcloud-downloader"
     
     # Add to PATH if not already there
-    if [[ ":$PATH:" != *":$BIN_DIR:"* ]]; then
-        echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.bashrc"
-        echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.zshrc" 2>/dev/null
-        print_warning "Added $BIN_DIR to PATH. Please restart your terminal or run: source ~/.bashrc"
-    fi
+    case ":$PATH:" in
+        *":$BIN_DIR:"*) : ;; 
+        *)
+            echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.bashrc"
+            { echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.zshrc" 2>/dev/null; } || true
+            print_warning "Added $BIN_DIR to PATH. Please restart your terminal or run: . ~/.bashrc"
+        ;;
+    esac
 }
 
 # Update desktop database
@@ -181,6 +203,7 @@ main() {
     
     # Setup application
     setup_app_directory
+    install_icon
     create_desktop_entry
     create_launcher
     update_desktop_database

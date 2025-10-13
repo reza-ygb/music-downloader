@@ -104,6 +104,18 @@ python3 soundcloud_downloader.py "$@"
 EOF
 chmod +x "$HOME/.local/bin/soundcloud-downloader"
 
+# Install icon
+ICON_DIR="$HOME/.local/share/icons/hicolor"
+mkdir -p "$ICON_DIR/scalable/apps" "$ICON_DIR/256x256/apps"
+if [ -f "$(dirname "$0")/assets/icon.svg" ]; then
+    cp "$(dirname "$0")/assets/icon.svg" "$ICON_DIR/scalable/apps/soundcloud-downloader.svg" 2>/dev/null || true
+elif command -v wget >/dev/null 2>&1; then
+    wget -q "https://raw.githubusercontent.com/reza-ygb/music-downloader/main/assets/icon.svg" -O "$ICON_DIR/scalable/apps/soundcloud-downloader.svg" || true
+fi
+if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+    gtk-update-icon-cache "$ICON_DIR" >/dev/null 2>&1 || true
+fi
+
 # Create desktop entry
 cat > "$HOME/.local/share/applications/soundcloud-downloader.desktop" << EOF
 [Desktop Entry]
@@ -114,7 +126,7 @@ Name[fa]=دانلودر ساندکلود
 Comment=Download music from SoundCloud using yt-dlp
 Comment[fa]=دانلود موزیک از ساندکلود
 Exec=$HOME/.local/bin/soundcloud-downloader
-Icon=audio-x-generic
+Icon=soundcloud-downloader
 Terminal=false
 Categories=AudioVideo;Audio;
 Keywords=soundcloud;download;music;audio;yt-dlp;
@@ -128,10 +140,13 @@ if command -v update-desktop-database &> /dev/null; then
 fi
 
 # Add to PATH
-if [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
-    echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.bashrc"
-    echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.zshrc" 2>/dev/null || true
-fi
+case ":$PATH:" in
+    *":$HOME/.local/bin:"*) : ;;
+    *)
+        echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.bashrc"
+        { echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.zshrc" 2>/dev/null; } || true
+    ;;
+esac
 
 print_success "Installation completed!"
 echo
